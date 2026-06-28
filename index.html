@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mercedes-Benz | Elite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0b0b0c;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Меню (Шапка) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b0b0c;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .btn-top {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            font-weight: 600;
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.3), #0b0b0c), 
+                        url('https://unsplash.com') no-repeat center center/cover;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: #8e8e93;
+            max-width: 400px;
+            margin-bottom: 25px;
+        }
+
+        .btn-main {
+            padding: 14px 30px;
+            background: #ffffff;
+            color: #000000;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            border-radius: 4px;
+            border: none;
+        }
+
+        /* Умный поиск */
+        .search-box {
+            padding: 30px 20px 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            background: #131316;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            text-align: center;
+        }
+
+        /* Каталог машин */
+        .catalog {
+            padding: 20px 20px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .card-link {
+            display: block;
+            background: #131316;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .img-block {
+            width: 100%;
+            height: 190px;
+            background-size: cover;
+            background-position: center;
+            background-color: #222;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .tag {
+            font-size: 9px;
+            text-transform: uppercase;
+            color: #00bcd4;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .desc {
+            color: #8e8e93;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .action-text {
+            font-size: 11px;
+            font-weight: 600;
+            color: #00bcd4;
+            text-transform: uppercase;
+        }
+
+        /* Блок контактов владельца */
+        .contacts {
+            padding: 40px 20px;
+            background: #0f0f11;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contacts-card {
+            max-width: 450px;
+            margin: 0 auto;
+            background: #131316;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .contacts-card h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contacts-card p {
+            font-size: 12px;
+            color: #8e8e93;
+            margin-bottom: 20px;
+        }
+
+        .phone-btn {
+            display: block;
+            background: #ffffff;
+            color: #000000;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .msg-grid {
+            display: flex;
+            gap: 8px;
+        }
+
+        .msg-btn {
+            flex: 1;
+            padding: 12px 0;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .tg { background: #229ED9; }
+        .wa { background: #25D366; }
+        .vb { background: #7309A9; }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #444;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo">MERCEDES</div>
+        <a href="#owner" class="btn-top">Контакты</a>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <h1>The Best or Nothing</h1>
+        <p>Надежная мобильная версия сайта. Быстрый поиск моделей, обзоры цен и связь с владельцем в один клик.</p>
+        <button class="btn-main" onclick="document.getElementById('searchBlock').scrollIntoView({behavior: 'smooth'});">Каталог</button>
+    </section>
+
+    <!-- Строка живого поиска -->
+    <div class="search-box" id="searchBlock">
+        <input type="text" id="searchInput" onkeyup="liveSearch()" placeholder="Введите класс или тип кузова (например: S, AMG)...">
+    </div>
+
+    <!-- Каталог -->
+    <section class="catalog">
+        <div class="grid" id="carsGrid">
+            
+            <!-- Машина 1 -->
+            <a href="https://onliner.by" target="_blank" class="card-link">
+                <div class="img-block" style="background-image: url('https://mbusa.com');"></div>
+                <div class="card-info">
+                    <span class="tag">Люкс Седан</span>
+                    <div class="title">Mercedes-Benz S-Class</div>
+                    <div class="desc">Премиальный комфорт, умная подвеска и продвинутые технологии безопасности для деловых поездок.</div>
+                    <div class="action-text">Смотреть цены и обзоры →</div>
+                </div>
+            </a>
+
+            <!-- Машина 2 -->
+            <a href="https://onliner.by" target="_blank" class="card-link">
+                <div class="img-block" style="background-image: url('https://unsplash.com');"></div>
+                <div class="card-info">
+                    <span class="tag">Суперкар</span>
+                    <div class="title">Mercedes-AMG GT Coupe</div>
+                    <div class="desc">Мощный гоночный двигатель, спортивный выхлоп и идеальная управляемость на высоких скоростях.</div>
+                    <div class="action-text">Смотреть цены и обзоры →</div>
+                </div>
+            </a>
+
+            <!-- Машина 3 -->
+            <a href="https://onliner.by" target="_blank" class="card-link">
+                <div class="img-block" style="background-image: url('https://unsplash.com');"></div>
+                <div class="card-info">
+                    <span class="tag">Внедорожник</span>
+                    <div class="title">Mercedes-Benz G-Class</div>
+                    <div class="desc">Легендарный рамный автомобиль с уникальной проходимостью и узнаваемым брутальным дизайном.</div>
+                    <div class="action-text">Смотреть цены и обзоры →</div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Блок контактов владельца -->
+    <section class="contacts" id="owner">
+        <div class="contacts-card">
+            <h2>Контакты владельца</h2>
+            <p>Нажмите для звонка или открытия чата в мессенджере</p>
+            
+            <a href="tel:+375291816470" class="phone-btn">Позвонить: +375291816470</a>
+            
+            <div class="msg-grid">
